@@ -1,0 +1,190 @@
+Autoformer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dropout: 0.3
+  e_layers: 3
+  embed: fixed
+  enc_in: 18
+  factor: 1
+  freq: s
+  label_len: 0
+  moving_avg: 25
+  n_heads: 8
+  pred_len: 0
+  seq_len: 128
+FEDformer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dec_in: 18
+  dropout: 0.3
+  e_layers: 3
+  embed: timeF
+  enc_in: 18
+  freq: s
+  label_len: 0
+  mode_select: random
+  modes: 32
+  moving_avg: 25
+  n_heads: 8
+  pred_len: 0
+  seq_len: 128
+  version: fourier
+Informer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dec_in: 18
+  dropout: 0.3
+  e_layers: 3
+  embed: fixed
+  enc_in: 18
+  factor: 1
+  freq: h
+  label_len: 0
+  moving_avg: 25
+  n_heads: 8
+  pred_len: 0
+  seq_len: 128
+Mamba_model:
+  c_out: 18
+  d_conv: 4
+  d_ff: 16
+  d_model: 32
+  dropout: 0.3
+  embed: fixed
+  enc_in: 18
+  expand: 2
+  freq: h
+  pred_len: 0
+  seq_len: 128
+  task_name: long_term_forecast
+NonStationary_Transformer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dropout: 0.3
+  e_layers: 3
+  embed: fixed
+  enc_in: 18
+  factor: 1
+  freq: h
+  label_len: 0
+  n_heads: 8
+  p_hidden_dims:
+  - 128
+  - 128
+  p_hidden_layers: 2
+  pred_len: 0
+  seq_len: 128
+PatchTST_model:
+  activation: gelu
+  d_ff: 128
+  d_model: 32
+  dropout: 0.2
+  e_layers: 3
+  enc_in: 18
+  factor: 1
+  n_heads: 8
+  patch_len: 16
+  pred_len: 0
+  seq_len: 64
+  stride: 8
+  task_name: classification
+TimeFilter_model:
+  alpha: 0.1
+  c_out: 18
+  d_ff: 128
+  d_model: 32
+  dropout: 0.1
+  e_layers: 2
+  enc_in: 18
+  n_heads: 8
+  patch_len: 16
+  pos: true
+  pred_len: 0
+  seq_len: 64
+  task_name: classification
+  top_p: 0.5
+TimeXer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dropout: 0.3
+  e_layers: 2
+  embed: fixed
+  enc_in: 18
+  factor: 1
+  features: M
+  freq: h
+  label_len: 0
+  n_heads: 8
+  patch_len: 16
+  pred_len: 0
+  seq_len: 128
+  task_name: long_term_forecast
+  use_norm: true
+TimesNet_model:
+  d_ff: 64
+  d_model: 32
+  dropout: 0.3
+  e_layers: 2
+  embed: fixed
+  enc_in: 18
+  freq: 0.1s
+  num_kernels: 4
+  pred_len: 0
+  seq_len: 128
+  top_k: 3
+encoder_type: PatchTST
+
+ensemble:
+  attention_hidden_dim: 64
+  enabled: False
+  encoders:
+  - TimeXer
+  - iTransformer
+  - PatchTST
+  - TimeFilter
+  fusion_method: stacking
+  stacking_dropout: 0.3
+  stacking_hidden_dim: 128
+  weights:
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0.25
+iTransformer_model:
+  activation: gelu
+  c_out: 18
+  d_ff: 64
+  d_model: 32
+  dropout: 0.3
+  e_layers: 3
+  embed: fixed
+  enc_in: 18
+  factor: 1
+  freq: h
+  label_len: 0
+  n_heads: 8
+  pred_len: 0
+  seq_len: 128
+  task_name: classification
+seed: 42
+split_ratio: 0.2
+task_type: forecasting
+train:
+  batch_size: 32
+  epochs: 5
+  optim:
+    betas:
+    - 0.9
+    - 0.999
+    lr: 0.001
+    weight_decay: 0.0001
